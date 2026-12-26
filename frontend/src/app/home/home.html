@@ -1,0 +1,48 @@
+<app-hero />
+
+<section class="dash">
+  <div class="container">
+    <div class="dash-head">
+      <span class="eyebrow">Inicio</span>
+      <h2>Empieza por aquí</h2>
+    </div>
+
+    <div class="dash-grid">
+      <a class="dash-card" routerLink="/catalogo">
+        <span class="dash-num">{{ productCount() ?? '–' }}</span>
+        <h3>Productos en catálogo</h3>
+        <p>Figuras, hogar y utilidad, con varios colores.</p>
+        <span class="dash-link">Explorar catálogo →</span>
+      </a>
+
+      <button class="dash-card" type="button" (click)="cart.open.set(true)">
+        <span class="dash-num">{{ cart.count() }}</span>
+        <h3>Artículos en tu carrito</h3>
+        <p>Revisa cantidades y finaliza tu pedido por WhatsApp.</p>
+        <span class="dash-link">Abrir carrito →</span>
+      </button>
+
+      <a class="dash-card" [href]="quoteUrl" target="_blank" rel="noopener">
+        <span class="dash-num">24h</span>
+        <h3>Cotización a medida</h3>
+        <p>Te respondemos en menos de 24 horas por WhatsApp.</p>
+        <span class="dash-link">Pedir cotización →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="como" class="how">
+  <div class="container">
+    <div class="dash-head">
+      <span class="eyebrow">Proceso</span>
+      <h2>Cómo funciona</h2>
+      <p>Del archivo a tu casa en tres pasos, sin complicaciones.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Elige o envíanos tu diseño</h3><p>Compra un producto del catálogo o mándanos tu archivo STL, 3MF u OBJ.</p></div>
+      <div class="step"><div class="n">2</div><h3>Confirmamos precio y plazo</h3><p>Te respondemos en menos de 24 horas con el costo final y la fecha de entrega.</p></div>
+      <div class="step"><div class="n">3</div><h3>Imprimimos, revisamos y enviamos</h3><p>Revisamos cada pieza antes de empacarla y te damos número de seguimiento.</p></div>
+    </div>
+  </div>
+</section>

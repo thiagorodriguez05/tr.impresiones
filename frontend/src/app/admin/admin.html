@@ -1,0 +1,302 @@
+<section class="admin">
+  <div class="container">
+    <header class="admin-head">
+      <div>
+        <span class="eyebrow">Panel de administración</span>
+        <h1>Hola, {{ adminName() }}</h1>
+      </div>
+    </header>
+
+    @if (message()) {
+      <p class="toast" role="status">{{ message() }}</p>
+    }
+    @if (error() && !showForm()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    }
+
+    <!-- PRODUCTOS -->
+    @if (tab() === 'productos') {
+      <div class="toolbar">
+        <input class="search" type="search" [(ngModel)]="search" placeholder="Buscar producto..." />
+        <button class="btn small" type="button" (click)="openNew()">+ Nuevo producto</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of filteredProducts(); track p._id) {
+              <tr [class.hidden-row]="!p.active">
+                <td>
+                  @if (p.imageUrl) {
+                    <img class="mini" [src]="p.imageUrl" [alt]="p.name" />
+                  } @else {
+                    <div class="mini placeholder">—</div>
+                  }
+                </td>
+                <td>
+                  <strong>{{ p.name }}</strong>
+                  @if (p.tag) {
+                    <span class="tag">{{ p.tag }}</span>
+                  }
+                </td>
+                <td>{{ p.cat }}</td>
+                <td>{{ fmt(p.price) }}</td>
+                <td>
+                  <input
+                    class="stock-input"
+                    type="number"
+                    min="0"
+                    [value]="p.stock"
+                    (change)="updateStock(p, $any($event.target).value)"
+                  />
+                </td>
+                <td>
+                  <span class="pill" [class.off]="!p.active">{{ p.active ? 'Visible' : 'Oculto' }}</span>
+                </td>
+                <td class="actions">
+                  <button class="link" type="button" (click)="openEdit(p)">Editar</button>
+                  <button class="link" type="button" (click)="toggleActive(p)">
+                    {{ p.active ? 'Ocultar' : 'Mostrar' }}
+                  </button>
+                  <button class="link danger" type="button" (click)="deleteProduct(p)">Eliminar</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="empty">No hay productos que coincidan.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <!-- PEDIDOS -->
+    @if (tab() === 'pedidos') {
+      <div class="toolbar">
+        <span class="sub">Pedidos de la tienda y los que recibes por WhatsApp o en persona</span>
+        <button class="btn small" type="button" (click)="openNewOrder()">+ Nuevo pedido</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Número</th>
+              <th>Cliente</th>
+              <th>Productos</th>
+              <th>Total</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (o of orders(); track o._id) {
+              <tr>
+                <td><strong>{{ o.orderNumber }}</strong></td>
+                <td>
+                  {{ o.customerName }}
+                  <div class="sub">{{ o.country }} · {{ o.contact }}</div>
+                </td>
+                <td>
+                  @for (i of o.items; track $index) {
+                    <div class="sub">{{ i.qty }} × {{ i.name }} ({{ i.color }})</div>
+                  }
+                </td>
+                <td>{{ fmt(o.total) }}</td>
+                <td>
+                  <select
+                    class="status"
+                    [disabled]="savingOrder() === o._id"
+                    (change)="changeStatus(o, $any($event.target).value)"
+                  >
+                    @for (s of statuses; track s) {
+                      <option [value]="s" [selected]="s === o.status">{{ statusLabels[s] }}</option>
+                    }
+                  </select>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="5" class="empty">Todavía no hay pedidos.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- NUEVO PEDIDO MANUAL -->
+@if (showOrderModal()) {
+  <div class="overlay" (click)="closeOrderModal()"></div>
+  <div class="form-modal" role="dialog" aria-modal="true">
+    <div class="form-head">
+      <h2>Nuevo pedido</h2>
+      <button class="close" type="button" (click)="closeOrderModal()" aria-label="Cerrar">✕</button>
+    </div>
+
+    <p class="hint">Para pedidos que llegaron por WhatsApp, redes o en persona. Se guardan igual que los de la tienda.</p>
+
+    @if (orderError()) {
+      <p class="alert" role="alert">{{ orderError() }}</p>
+    }
+
+    <form (ngSubmit)="saveOrder()" novalidate>
+      <div class="grid-2">
+        <label>Nombre del cliente
+          <input name="cName" [(ngModel)]="newOrder.customer.name" required />
+        </label>
+        <label>País
+          <input name="cCountry" [(ngModel)]="newOrder.customer.country" required />
+        </label>
+        <label class="full">WhatsApp o email
+          <input name="cContact" [(ngModel)]="newOrder.customer.contact" required />
+        </label>
+      </div>
+
+      <div class="colors">
+        <div class="colors-head">
+          <span>Productos</span>
+          <button type="button" class="link" (click)="addOrderLine()">+ Agregar producto</button>
+        </div>
+
+        @for (line of newOrder.lines; track $index; let i = $index) {
+          <div class="line-row">
+            <select [name]="'lp' + i" [ngModel]="line.productId" (ngModelChange)="onProductPick(line, $event)">
+              <option value="" disabled>Elegir producto</option>
+              @for (p of activeProducts(); track p._id) {
+                <option [value]="p._id">{{ p.name }}</option>
+              }
+            </select>
+            <select [name]="'lc' + i" [(ngModel)]="line.color">
+              @for (c of colorsOf(line.productId); track c.name) {
+                <option [value]="c.name">{{ c.name }}</option>
+              }
+            </select>
+            <input type="number" min="1" [name]="'lq' + i" [(ngModel)]="line.qty" />
+            <button
+              type="button"
+              class="link danger"
+              (click)="removeOrderLine(i)"
+              [disabled]="newOrder.lines.length === 1"
+            >
+              Quitar
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="order-total">
+        <span>Total (sin envío)</span>
+        <strong>{{ fmt(orderTotal()) }}</strong>
+      </div>
+
+      <div class="form-foot">
+        <button type="button" class="btn ghost small" (click)="closeOrderModal()">Cancelar</button>
+        <button type="submit" class="btn small" [disabled]="savingNewOrder()">
+          {{ savingNewOrder() ? 'Creando...' : 'Crear pedido' }}
+        </button>
+      </div>
+    </form>
+  </div>
+}
+
+<!-- FORMULARIO DE PRODUCTO -->
+@if (showForm()) {
+  <div class="overlay" (click)="closeForm()"></div>
+  <div class="form-modal" role="dialog" aria-modal="true">
+    <div class="form-head">
+      <h2>{{ editingId() ? 'Editar producto' : 'Nuevo producto' }}</h2>
+      <button class="close" type="button" (click)="closeForm()" aria-label="Cerrar">✕</button>
+    </div>
+
+    @if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    }
+
+    <form (ngSubmit)="saveProduct()" novalidate>
+      <div class="grid-2">
+        <label>Nombre
+          <input name="name" [(ngModel)]="form.name" required />
+        </label>
+        <label>Categoría
+          <select name="cat" [(ngModel)]="form.cat">
+            <option value="figuras">Figuras</option>
+            <option value="hogar">Hogar</option>
+            <option value="utilidad">Utilidad</option>
+          </select>
+        </label>
+        <label>Precio
+          <input name="price" type="number" min="0" step="0.01" [(ngModel)]="form.price" />
+        </label>
+        <label>Stock
+          <input name="stock" type="number" min="0" [(ngModel)]="form.stock" />
+        </label>
+        <label>Modo de venta
+          <select name="saleMode" [(ngModel)]="form.saleMode">
+            <option value="stock">Desde stock</option>
+            <option value="bajo_pedido">Bajo pedido</option>
+          </select>
+        </label>
+        <label>Unidades por paquete
+          <input name="packSize" type="number" min="1" [(ngModel)]="form.packSize" />
+        </label>
+        <label class="full">Etiqueta (opcional)
+          <input name="tag" [(ngModel)]="form.tag" placeholder="Ej: Más vendido" />
+        </label>
+        <label class="full">Descripción corta (tarjeta)
+          <input name="short" [(ngModel)]="form.short" maxlength="140" placeholder="Si lo dejas vacío, se toma de la descripción" />
+        </label>
+        <label class="full">Descripción
+          <textarea name="desc" rows="4" [(ngModel)]="form.desc"></textarea>
+        </label>
+        <label class="full">URL de la foto
+          <input name="imageUrl" [(ngModel)]="form.imageUrl" placeholder="https://..." />
+        </label>
+      </div>
+
+      <div class="checks">
+        <label class="check"><input type="checkbox" name="active" [(ngModel)]="form.active" /> Visible en la tienda</label>
+        <label class="check"><input type="checkbox" name="customizable" [(ngModel)]="form.customizable" /> Personalizable</label>
+      </div>
+
+      <div class="colors">
+        <div class="colors-head">
+          <span>Colores</span>
+          <button type="button" class="link" (click)="addColor()">+ Agregar color</button>
+        </div>
+        <p class="sub">Son los colores que el cliente elige en la tienda. Debe quedar al menos uno.</p>
+        @for (c of form.colors; track $index; let i = $index) {
+          <div class="color-row">
+            <input type="text" [name]="'cname' + i" [(ngModel)]="c.name" placeholder="Nombre" />
+            <input type="color" [name]="'chex' + i" [(ngModel)]="c.hex" />
+            <button
+              type="button"
+              class="link danger"
+              (click)="removeColor(i)"
+              [disabled]="form.colors.length === 1"
+              [title]="form.colors.length === 1 ? 'Agrega otro color primero' : 'Quitar color'"
+            >
+              Quitar
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="form-foot">
+        <button type="button" class="btn ghost small" (click)="closeForm()">Cancelar</button>
+        <button type="submit" class="btn small" [disabled]="saving()">
+          {{ saving() ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+}

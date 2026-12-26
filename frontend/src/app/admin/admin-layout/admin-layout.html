@@ -1,0 +1,36 @@
+<header class="admin-bar">
+  <div class="container bar">
+    <a class="brand" routerLink="/admin" aria-label="Panel de administración">
+      <img src="/logo.png" alt="TR Impresiones 3D" />
+      <span class="brand-tag">Admin</span>
+    </a>
+
+    <nav class="links" aria-label="Secciones del panel">
+      <a routerLink="/admin" [queryParams]="{ tab: 'productos' }" [class.active]="tab() === 'productos'">Productos</a>
+      <a routerLink="/admin" [queryParams]="{ tab: 'pedidos' }" [class.active]="tab() === 'pedidos'">Pedidos</a>
+    </nav>
+
+    <div class="account-wrap">
+      <button class="account-btn" type="button" (click)="toggleMenu()"
+              [attr.aria-expanded]="menuOpen()" aria-label="Menú de cuenta">
+        <span class="avatar">{{ initial() }}</span>
+        <span class="name">{{ firstName() }}</span>
+      </button>
+
+      @if (menuOpen()) {
+        <div class="account-menu">
+          <div class="menu-head">
+            <strong>{{ auth.user()?.name }}</strong>
+            <span>{{ auth.user()?.email }}</span>
+          </div>
+          <a routerLink="/" (click)="menuOpen.set(false)">Ver tienda</a>
+          <button class="menu-item" type="button" (click)="logout()">Cerrar sesión</button>
+        </div>
+      }
+    </div>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>

@@ -1,0 +1,110 @@
+<div class="navbar">
+  <div class="container nav">
+    <a routerLink="/" class="logo" aria-label="Ir al inicio">
+      <img src="/logo-navbar.png" alt="TR Impresiones 3D" />
+    </a>
+
+    <div class="nav-right">
+      <nav class="desk-nav" aria-label="Navegación principal">
+        <ul>
+          <li>
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+          </li>
+          <li>
+            <a routerLink="/catalogo" routerLinkActive="active">Catálogo</a>
+          </li>
+          <li>
+            <a routerLink="/" fragment="como">Cómo funciona</a>
+          </li>
+          <li>
+            <button class="cart-btn" (click)="cart.open.set(true)" aria-label="Abrir carrito">
+              <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+              </svg>
+              <span class="cart-label">Carrito</span>
+              <span class="badge" [style.display]="cart.count() ? 'grid' : 'none'">{{ cart.count() }}</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="account-wrap">
+        @if (auth.user(); as u) {
+          <button class="account-btn" type="button" (click)="toggleMenu()"
+                  [attr.aria-expanded]="menuOpen()" aria-label="Mi cuenta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+            <span class="acc-label">{{ firstName() }}</span>
+          </button>
+
+          @if (menuOpen()) {
+            <div class="account-menu">
+              <div class="menu-head">
+                <strong>{{ u.name }}</strong>
+                <span>{{ u.email }}</span>
+              </div>
+              @if (u.role === 'admin') {
+                <a routerLink="/admin" (click)="menuOpen.set(false)">Panel de administración</a>
+              } @else {
+                <a routerLink="/mis-pedidos" (click)="menuOpen.set(false)">Mis pedidos</a>
+              }
+              <button class="menu-item" type="button" (click)="logout()">Cerrar sesión</button>
+            </div>
+          }
+        } @else {
+          <a class="account-btn" routerLink="/admin/login" aria-label="Ingresar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+            <span class="acc-label">Ingresar</span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Barra inferior: solo se ve en celulares -->
+<nav class="tabbar" aria-label="Navegación inferior">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 11l9-8 9 8"/>
+      <path d="M5 10v10h14V10"/>
+    </svg>
+    <span class="tab-label">Inicio</span>
+  </a>
+  <a routerLink="/catalogo" routerLinkActive="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7"/>
+      <rect x="14" y="3" width="7" height="7"/>
+      <rect x="3" y="14" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/>
+    </svg>
+    <span class="tab-label">Catálogo</span>
+  </a>
+  <a routerLink="/" fragment="como">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/>
+      <line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+    <span class="tab-label">Cómo</span>
+  </a>
+  <button type="button" (click)="cart.open.set(true)" aria-label="Abrir carrito">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+    </svg>
+    <span class="tab-label">Carrito</span>
+    <span class="tab-badge" [style.display]="cart.count() ? 'grid' : 'none'">{{ cart.count() }}</span>
+  </button>
+</nav>

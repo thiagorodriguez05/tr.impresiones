@@ -1,0 +1,149 @@
+:host {
+  display: block;
+}
+
+.register-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 122, 26, 0.18),
+      transparent 45%
+    );
+}
+
+.register-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 36px;
+
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 20px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.register-logo {
+  width: 180px;
+  margin: 0 auto 24px;
+  object-fit: contain;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.intro {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input {
+  padding: 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+
+  &::placeholder {
+    color: #777;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.15);
+  }
+}
+
+.error {
+  color: #ff8a8a;
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+}
+
+.submit {
+  margin-top: 10px;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: var(--dark-text);
+
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.login-link {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 0.9rem;
+
+  a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.back {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 28px 22px;
+  }
+}

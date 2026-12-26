@@ -1,0 +1,43 @@
+<section class="mis-pedidos">
+  <div class="container">
+    <span class="eyebrow">Tu cuenta</span>
+    <h1>Mis pedidos</h1>
+
+    @if (loading()) {
+      <p class="empty">Cargando pedidos...</p>
+    } @else if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    } @else {
+      @for (o of orders(); track o._id) {
+        <article class="order">
+          <header class="order-head">
+            <div>
+              <strong>{{ o.orderNumber }}</strong>
+              <span class="sub">{{ o.createdAt | date: 'dd/MM/yyyy' }}</span>
+            </div>
+            <span class="pill" [attr.data-status]="o.status">{{ labels[o.status] || o.status }}</span>
+          </header>
+
+          <ul class="lines">
+            @for (i of o.items; track $index) {
+              <li>
+                <span>{{ i.qty }} × {{ i.name }} ({{ i.color }})</span>
+                <span>{{ fmt(i.subtotal) }}</span>
+              </li>
+            }
+          </ul>
+
+          <footer class="order-foot">
+            <span>Total</span>
+            <strong>{{ fmt(o.total) }}</strong>
+          </footer>
+        </article>
+      } @empty {
+        <div class="empty-box">
+          <p>Todavía no hiciste pedidos.</p>
+          <a routerLink="/catalogo" class="btn">Ver catálogo</a>
+        </div>
+      }
+    }
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<div class="overlay" (click)="closed.emit()"></div>
+
+<div class="modal" role="dialog" aria-modal="true">
+  <button class="close" type="button" (click)="closed.emit()" aria-label="Cerrar">✕</button>
+
+  <div class="mod-grid">
+    <div class="mod-thumb">
+      @if (product().imageUrl) {
+        <img [src]="product().imageUrl" [alt]="product().name" />
+      } @else {
+        <div [innerHTML]="iconHtml()"></div>
+      }
+    </div>
+
+    <div>
+      <span class="eyebrow">{{ product().cat }}</span>
+      <h2>{{ product().name }}</h2>
+      <p class="lead-sm">{{ product().desc }}</p>
+
+      <label>Color</label>
+      <div class="opt">
+        @for (c of product().colors; track c.name) {
+          <button type="button" [class.on]="selectedColor().name === c.name" (click)="color.set(c)">
+            ● {{ c.name }}
+          </button>
+        }
+      </div>
+
+      <label>Cantidad</label>
+      <div class="qty">
+        <button type="button" (click)="changeQty(-1)">−</button>
+        <span class="qty-num">{{ qty() }}</span>
+        <button type="button" (click)="changeQty(1)">+</button>
+      </div>
+
+      <p class="price price-modal">{{ fmt(total()) }}</p>
+      <button class="btn full" type="button" (click)="add()">Agregar al carrito</button>
+      <p class="note mt12">Envío calculado según tu país antes de pagar.</p>
+    </div>
+  </div>
+</div>

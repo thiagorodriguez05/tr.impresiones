@@ -1,0 +1,56 @@
+<section id="catalogo" class="catalog">
+  <div class="container">
+    <div class="section-head">
+      <h2>Catálogo listo para comprar</h2>
+      <p>Diseños probados, con varios colores. Toca un producto para elegir color y cantidad.</p>
+    </div>
+
+    <div class="filters">
+      @for (c of categories; track c.value) {
+        <button class="chip" [class.active]="current() === c.value" (click)="setCategory(c.value)">
+          {{ c.label }}
+        </button>
+      }
+    </div>
+
+    @if (loading()) {
+      <p class="empty">Cargando productos...</p>
+    }
+    @if (error()) {
+      <p class="empty">No pudimos cargar los productos. ¿Está encendida la API?</p>
+    }
+
+    <div class="grid">
+      @for (p of products(); track p._id) {
+        <article class="card" (click)="selected.set(p)">
+          <div class="thumb">
+            @if (p.imageUrl) {
+              <img [src]="p.imageUrl" [alt]="p.name" />
+            } @else {
+              <div [innerHTML]="icon(p)"></div>
+            }
+            @if (p.tag) {
+              <span class="tag">{{ p.tag }}</span>
+            }
+          </div>
+          <div class="card-body">
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.short }}</p>
+            <div class="card-foot">
+              <span class="price">{{ fmt(p.price) }}</span>
+              <span class="btn small">Ver</span>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        @if (!loading() && !error()) {
+          <p class="empty">Pronto habrá productos en esta categoría.</p>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+@if (selected(); as p) {
+  <app-product-modal [product]="p" (closed)="selected.set(null)" />
+}

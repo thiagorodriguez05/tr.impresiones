@@ -1,0 +1,97 @@
+
+<section class="checkout">
+  <div class="container">
+
+    <a class="back-link" routerLink="/catalogo">
+      ← Seguir comprando
+    </a>
+
+    <div class="checkout-heading">
+      <span class="eyebrow">Último paso</span>
+      <h1>Terminar la compra</h1>
+      <p class="intro">
+        Completá tus datos y te llevamos al pago seguro de Mercado Pago.
+      </p>
+    </div>
+
+    @if (cart.items().length) {
+      <div class="layout">
+
+        <div class="panel">
+          <h2>Tus datos</h2>
+
+          <app-checkout-form
+            [account]="auth.user()"
+            (submitted)="onCustomer($event)"
+          />
+
+          @if (sending()) {
+            <p class="note">
+              Registrando pedido y abriendo Mercado Pago...
+            </p>
+          }
+
+          @if (error()) {
+            <p class="error" role="alert">
+              {{ error() }}
+            </p>
+          }
+        </div>
+
+        <aside class="summary">
+          <h2>Resumen del pedido</h2>
+
+          <div class="items">
+            @for (item of cart.items(); track item.key) {
+              <div class="item">
+
+                <div class="item-img">
+                  @if (item.imageUrl) {
+                    <img [src]="item.imageUrl" [alt]="item.name" />
+                  } @else {
+                    <div [innerHTML]="icon(item)"></div>
+                  }
+                </div>
+
+                <div class="item-info">
+                  <strong>{{ item.name }}</strong>
+
+                  <span class="item-color">
+                    <i [style.background]="item.colorHex"></i>
+                    {{ item.color }}
+                  </span>
+
+                  <span class="item-qty">
+                    {{ item.qty }} × {{ fmt(item.price) }}
+                  </span>
+                </div>
+
+                <span class="item-total">
+                  {{ fmt(item.price * item.qty) }}
+                </span>
+
+              </div>
+            }
+          </div>
+
+          <div class="row">
+            <span>Subtotal</span>
+            <strong>{{ fmt(cart.total()) }}</strong>
+          </div>
+
+          <div class="row small">
+            <span>Envío</span>
+            <span>A confirmar</span>
+          </div>
+
+          <div class="total">
+            <span>Total (sin envío)</span>
+            <strong>{{ fmt(cart.total()) }}</strong>
+          </div>
+
+        </aside>
+      </div>
+    }
+
+  </div>
+</section>

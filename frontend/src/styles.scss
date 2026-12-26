@@ -1,0 +1,39 @@
+/* ==========================================================
+   ESTILOS GLOBALES · naranja, blanco y negro
+   Solo lo que comparten varios componentes.
+   Para cambiar colores, edita las variables de :root.
+   ========================================================== */
+:root{
+  --bg:#0b0b0b;
+  --panel:#151515;
+  --panel2:#1e1e1e;
+  --line:#262626;
+  --line2:#333333;
+  --text:#f7f7f7;
+  --muted:#a3a3a3;
+  --accent:#ff7a1a;
+  --accent2:#ffb36b;
+  --dark-text:#0b0b0b;
+  --radius:16px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+.container{max-width:1160px;margin:0 auto;padding:0 20px}
+.mt12{margin-top:12px}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;border:0;cursor:pointer;font-weight:700;font-size:.95rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--dark-text);transition:transform .15s,opacity .15s;font-family:inherit}
+.btn:hover{transform:translateY(-1px);opacity:.95}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #3a3a3a}
+.btn.small{padding:8px 14px;font-size:.85rem}
+.btn.full{width:100%}
+
+/* Textos compartidos */
+.price{font-weight:800;font-size:1.2rem}
+.note{font-size:.85rem;color:var(--muted)}
+.empty{color:var(--muted);padding:20px 0}

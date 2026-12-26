@@ -1,0 +1,153 @@
+
+@if (cart.open()) {
+  <div
+    class="backdrop"
+    (click)="cart.open.set(false)"
+  ></div>
+}
+
+<aside
+  class="drawer"
+  [class.show]="cart.open()"
+  aria-label="Carrito de compras"
+>
+  <!-- Cabecera -->
+  <header class="drawer-head">
+    <div>
+      <span class="kicker">Tu pedido</span>
+
+      <div class="drawer-title">
+        Carrito
+        <span class="count-pill">{{ cart.count() }}</span>
+      </div>
+    </div>
+
+    <button
+      class="drawer-close"
+      type="button"
+      (click)="cart.open.set(false)"
+      aria-label="Cerrar carrito"
+    >
+      ✕
+    </button>
+  </header>
+
+  <!-- Productos del carrito -->
+  @if (cart.items().length) {
+    <div class="items">
+      @for (item of cart.items(); track item.key; let i = $index) {
+        <div class="item">
+
+          <!-- Imagen del producto -->
+          <div class="item-img">
+            @if (item.imageUrl) {
+              <img
+                [src]="item.imageUrl"
+                [alt]="item.name"
+              />
+            } @else {
+              <div [innerHTML]="icon(item)"></div>
+            }
+          </div>
+
+          <!-- Información del producto -->
+          <div class="item-info">
+            <div class="item-top">
+              <strong>{{ item.name }}</strong>
+
+              <button
+                class="remove-btn"
+                type="button"
+                (click)="cart.remove(i)"
+                aria-label="Quitar producto"
+              >
+                Quitar
+              </button>
+            </div>
+
+            <!-- Color seleccionado -->
+            <span class="item-color">
+              <i [style.background]="item.colorHex"></i>
+              {{ item.color }}
+            </span>
+
+            <!-- Cantidad y precio -->
+            <div class="item-bottom">
+              <div class="stepper">
+                <button
+                  type="button"
+                  (click)="cart.changeQty(i, -1)"
+                  aria-label="Disminuir cantidad"
+                >
+                  −
+                </button>
+
+                <span>{{ item.qty }}</span>
+
+                <button
+                  type="button"
+                  (click)="cart.changeQty(i, 1)"
+                  aria-label="Aumentar cantidad"
+                >
+                  +
+                </button>
+              </div>
+
+              <span class="item-total">
+                {{ fmt(item.price * item.qty) }}
+              </span>
+            </div>
+          </div>
+
+        </div>
+      }
+    </div>
+
+    <!-- Resumen y pago -->
+    <footer class="drawer-foot">
+      <div class="summary-row">
+        <span>Subtotal estimado</span>
+        <strong>{{ fmt(cart.total()) }}</strong>
+      </div>
+
+      <div class="summary-row small">
+        <span>Envío</span>
+        <span>A confirmar</span>
+      </div>
+
+      <button
+        class="checkout-btn"
+        type="button"
+        (click)="goToCheckout()"
+      >
+        Continuar con el pago
+      </button>
+
+      <p class="checkout-note">
+        Completás tus datos en el próximo paso.
+      </p>
+    </footer>
+
+  } @else {
+
+    <!-- Carrito vacío -->
+    <div class="empty-state">
+      <div class="empty-icon">🛒</div>
+
+      <h4>Tu carrito está vacío</h4>
+
+      <p>
+        Elegí una figura, una maceta o un llavero y aparecerá aquí.
+      </p>
+
+      <a
+        class="btn ghost"
+        routerLink="/catalogo"
+        (click)="cart.open.set(false)"
+      >
+        Ver catálogo
+      </a>
+    </div>
+
+  }
+</aside>

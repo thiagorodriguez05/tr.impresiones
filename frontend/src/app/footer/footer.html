@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div class="foot-brand">
+      <img class="foot-logo" src="/logo.png" alt="TR Impresiones 3D" />
+      <p>Impresiones 3D a medida, con envíos internacionales.</p>
+    </div>
+
+    <div class="foot-col">
+      <h4>Contacto</h4>
+      <a [href]="whatsappUrl" target="_blank" rel="noopener">WhatsApp</a>
+      <a [href]="'mailto:' + email">{{ email }}</a>
+    </div>
+  </div>
+
+  <div class="container copy">
+    © {{ year }} {{ brand }}. Todos los derechos reservados.
+  </div>
+</footer>

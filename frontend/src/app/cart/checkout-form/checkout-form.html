@@ -1,0 +1,138 @@
+
+<form (ngSubmit)="submit()" novalidate>
+  <h3>Datos personales</h3>
+
+  @if (account(); as a) {
+    <p class="hint">
+      Comprando como <strong>{{ a.name }}</strong> ({{ a.email }})
+    </p>
+  }
+
+  <label>
+    Nombre
+    <input
+      name="name"
+      [(ngModel)]="name"
+      autocomplete="given-name"
+      placeholder="Tu nombre"
+      [readonly]="!!account()"
+    />
+  </label>
+
+  <label>
+    Apellido
+    <input
+      name="surname"
+      [(ngModel)]="surname"
+      autocomplete="family-name"
+      placeholder="Tu apellido"
+    />
+  </label>
+
+  <label>
+    DNI
+    <input
+      name="dni"
+      [(ngModel)]="dni"
+      inputmode="numeric"
+      placeholder="Ej: 40123456"
+    />
+  </label>
+
+  <label>
+    Email
+    <input
+      name="email"
+      type="email"
+      [(ngModel)]="email"
+      autocomplete="email"
+      placeholder="tu@email.com"
+      [readonly]="!!account()"
+    />
+  </label>
+
+  <label>
+    Teléfono / WhatsApp
+    <input
+      name="phone"
+      type="tel"
+      [(ngModel)]="phone"
+      autocomplete="tel"
+      placeholder="+54 9 11 ..."
+    />
+  </label>
+
+  <label>
+    País
+    <input
+      name="country"
+      [(ngModel)]="country"
+      autocomplete="country-name"
+      placeholder="Ej: Argentina"
+    />
+  </label>
+
+  <hr />
+
+  <h3>Forma de entrega</h3>
+
+  <label>
+    ¿Cómo querés recibir tu pedido?
+    <select name="shippingMethod" [(ngModel)]="shippingMethod">
+      <option value="envio">Envío a domicilio</option>
+      <option value="retiro">Retiro</option>
+    </select>
+  </label>
+
+  @if (shippingMethod === 'envio') {
+    <h3>Dirección de envío</h3>
+
+    <label>
+      Provincia
+      <input
+        name="province"
+        [(ngModel)]="province"
+        autocomplete="address-level1"
+        placeholder="Ej: Buenos Aires"
+      />
+    </label>
+
+    <label>
+      Localidad
+      <input
+        name="locality"
+        [(ngModel)]="locality"
+        autocomplete="address-level2"
+        placeholder="Ej: Lanús"
+      />
+    </label>
+
+    <label>
+      Código postal
+      <input
+        name="postalCode"
+        [(ngModel)]="postalCode"
+        autocomplete="postal-code"
+        placeholder="Ej: 1824"
+      />
+    </label>
+
+    <label>
+      Calle y altura, piso y departamento
+      <input
+        name="address"
+        [(ngModel)]="address"
+        autocomplete="street-address"
+        placeholder="Ej: Av. San Martín 123"
+      />
+    </label>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <button type="submit" class="btn full">
+    Continuar al pago
+  </button>
+</form>
