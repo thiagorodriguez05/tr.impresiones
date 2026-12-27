@@ -1,24 +1,27 @@
-
 <div class="login-page">
   <div class="login-card">
-    <img class="login-logo" src="/logo.png" alt="TR Impresiones 3D" />
 
-    @if (mode === 'admin') {
-      <span class="eyebrow">Acceso privado</span>
-      <h1>Panel de administración</h1>
-      <p class="intro">
-        Ingresá tus credenciales para continuar.
-      </p>
-    } @else {
-      <span class="eyebrow">Mi cuenta</span>
-      <h1>Iniciar sesión</h1>
-      <p class="intro">
-        Ingresá a tu cuenta para comprar y consultar tus pedidos.
-      </p>
-    }
+    <!-- Logo -->
+    <img
+      class="login-logo"
+      src="/logo.png"
+      alt="TR Impresiones 3D"
+    />
 
+    <!-- Encabezado -->
+    <span class="eyebrow">TR IMPRESIONES 3D</span>
+
+    <h1>Iniciar sesión</h1>
+
+    <p class="intro">
+      Ingresá a tu cuenta para continuar.
+    </p>
+
+    <!-- Formulario -->
     <form (ngSubmit)="submit()" novalidate>
+
       <label for="email">Correo electrónico</label>
+
       <input
         id="email"
         type="email"
@@ -30,6 +33,7 @@
       />
 
       <label for="password">Contraseña</label>
+
       <input
         id="password"
         type="password"
@@ -40,29 +44,34 @@
         required
       />
 
+      <!-- Mensaje de error -->
       @if (error()) {
         <p class="error" role="alert">
           {{ error() }}
         </p>
       }
 
-      <button type="submit" class="submit" [disabled]="loading()">
+      <!-- Botón -->
+      <button
+        type="submit"
+        class="submit"
+        [disabled]="loading()"
+      >
         {{ loading() ? 'Ingresando...' : 'Iniciar sesión' }}
       </button>
+
     </form>
 
-    @if (mode === 'admin') {
-      <a class="register-link" routerLink="/login">
-        ¿Sos cliente? <strong>Ingresá acá</strong>
-      </a>
-    } @else {
-      <a class="register-link" routerLink="/registro">
-        ¿No tenés una cuenta? <strong>Registrate acá</strong>
-      </a>
-    }
+    <!-- Registro -->
+    <a class="register-link" routerLink="/registro">
+      ¿No tenés una cuenta?
+      <strong>Registrate acá</strong>
+    </a>
 
+    <!-- Volver -->
     <a class="back" routerLink="/">
       ← Volver a la tienda
     </a>
+
   </div>
 </div>

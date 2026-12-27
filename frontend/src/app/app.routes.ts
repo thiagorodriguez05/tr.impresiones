@@ -1,4 +1,3 @@
-
 import { Routes } from '@angular/router';
 
 // Páginas públicas
@@ -10,8 +9,10 @@ import { CheckoutComponent } from './checkout/checkout';
 import { RegisterComponent } from './auth/register/register';
 import { MisPedidosComponent } from './mis-pedidos/mis-pedidos';
 
-// Administración
+// Autenticación
 import { LoginComponent } from './admin/login/login';
+
+// Administración
 import { AdminComponent } from './admin/admin';
 import { AdminLayoutComponent } from './admin/admin-layout/admin-layout';
 
@@ -43,31 +44,31 @@ export const routes: Routes = [
     component: RegisterComponent,
   },
 
+  // Inicio de sesión único para clientes y administradores
+  {
+    path: 'login',
+    component: LoginComponent,
+  },
+
+  // Compatibilidad con el antiguo acceso administrativo
+  {
+    path: 'admin/login',
+    redirectTo: 'login',
+    pathMatch: 'full',
+  },
+
   // Pedidos del cliente
   {
     path: 'mis-pedidos',
     component: MisPedidosComponent,
   },
 
-  // Cuenta de clientes
+  // Redirección de cuenta
   {
     path: 'cuenta',
-    redirectTo: 'registro',
+    redirectTo: 'login',
     pathMatch: 'full',
   },
-// Login de clientes
-{
-  path: 'login',
-  component: LoginComponent,
-  data: { mode: 'customer' },
-},
-
-// Login del administrador
-{
-  path: 'admin/login',
-  component: LoginComponent,
-  data: { mode: 'admin' },
-},
 
   // Panel administrativo protegido
   {

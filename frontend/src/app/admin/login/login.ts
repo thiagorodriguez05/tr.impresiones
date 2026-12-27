@@ -1,8 +1,7 @@
-
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
@@ -14,13 +13,6 @@ import { AuthService } from '../../core/services/auth.service';
 export class LoginComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
-  private route = inject(ActivatedRoute);
-
-  // La ruta determina qué tipo de usuario puede ingresar.
-  readonly mode: 'admin' | 'customer' =
-    this.route.snapshot.data['mode'] === 'customer'
-      ? 'customer'
-      : 'admin';
 
   email = '';
   password = '';
@@ -42,24 +34,20 @@ export class LoginComponent {
       next: res => {
         this.loading.set(false);
 
-        // Evita que un cliente ingrese al panel administrativo
-        // y que un administrador use el acceso de clientes.
-        if (res.user.role !== this.mode) {
-          this.auth.logout();
-
-          this.error.set(
-            this.mode === 'admin'
-              ? 'Esta cuenta no es de administrador.'
-              : 'Esta cuenta no es de cliente.',
-          );
+        // Redirigir según el rol devuelto por el backend.
+        if (res.user.role === 'admin') {
+          this.router.navigateByUrl('/admin');
           return;
         }
 
-        if (this.mode === 'admin') {
-          this.router.navigateByUrl('/admin');
-        } else {
+        if (res.user.role === 'customer') {
           this.router.navigateByUrl('/catalogo');
+          return;
         }
+
+        // Si el rol no es reconocido, cerrar la sesión.
+        this.auth.logout();
+        this.error.set('Tu cuenta no tiene un rol válido.');
       },
 
       error: (err: HttpErrorResponse) => {
