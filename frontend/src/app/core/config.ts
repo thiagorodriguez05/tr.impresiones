@@ -1,4 +1,4 @@
-export const API_URL = 'http://localhost:3000/api';
+export const API_URL = 'https://tr-impresiones-api.onrender.com/api';
 
 export const SITE = {
   brand: 'Tr.impresiones',
